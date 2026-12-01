@@ -17,8 +17,11 @@ dnf5 install -y openssl-devel libffi-devel
 
 ### Claude Desktop (offizielle Anthropic-Linux-App, als RPM umgepackt)
 # Anthropic liefert nur ein .deb (APT-Repo). aaddrick/claude-desktop-debian
-# packt das offizielle app.asar unverändert als RPM — installiert nach
-# /usr/lib/claude-desktop-unofficial (kein /opt-Workaround nötig).
+# packt es als RPM um und ist dabei NICHT byte-identisch zu Anthropic: app.asar
+# wird gepatcht (scripts/patches/ im Projekt), dazu kommt ein eigener Launcher.
+# Unter Wayland startet dieser per Default mit --no-sandbox
+# (Opt-out: CLAUDE_FORCE_SANDBOX=1).
+# Installiert nach /usr/lib/claude-desktop-unofficial (kein /opt-Workaround nötig).
 # Repo-Datei kommt per COPY im Containerfile (claude-desktop.repo).
 # Cowork-VM-Deps (qemu-kvm, edk2-ovmf, virtiofsd) bringt bluefin-dx mit;
 # Check zur Laufzeit: claude-desktop-unofficial --doctor
